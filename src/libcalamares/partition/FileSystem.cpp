@@ -78,7 +78,11 @@ untranslatedFS( FileSystem::Type t )
     case FileSystem::Type::ReiserFS:
         return QStringLiteral( "reiserfs" );
     default:
+#if WITH_KPMcore > 0x261100
+        return FileSystem::untranslatedNameForType( t );
+#else
         return FileSystem::nameForType( t, { QStringLiteral( "C" ) } );
+#endif
     }
     QT_WARNING_POP
 }

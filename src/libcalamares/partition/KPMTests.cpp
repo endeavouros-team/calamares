@@ -76,7 +76,11 @@ KPMTests::testFSNames()
     fsNames.reserve( fstypes.count() );
     for ( const auto t : fstypes )
     {
+#if WITH_KPMcore > 0x261100
+        QString s = FileSystem::untranslatedNameForType( t );
+#else
         QString s = FileSystem::nameForType( t, { "C" } );  // Untranslated
+#endif
         cDebug() << Logger::SubEntry << s;
         fsNames.append( s );
     }
