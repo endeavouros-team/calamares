@@ -202,7 +202,7 @@ ZfsJob::exec()
         }
 
         // If it isn't a zfs partition, ignore it
-        if ( pMap[ "fsName" ] != "zfs" )
+        if ( pMap[ "fs" ].toString() != "zfs" )
         {
             continue;
         }
