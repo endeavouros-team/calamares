@@ -111,6 +111,8 @@ _clean_offline_packages(){
         gparted
         gptfdisk
         grsync
+        hardinfo2
+        partitionmanager
 
         # ENDEAVOUROS REPO
 
