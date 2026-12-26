@@ -177,8 +177,10 @@ def file_copy(source, entry, progress_cb):
 
     num_files_total_local = 0
     num_files_copied = 0  # Gets updated through rsync output
-
-    args = ['rsync', '-aHAXSr', '--filter=-x trusted.overlay.*']
+    # Do not add -S (--sparse) here: it turns the zero-filled tail of vmlinuz into
+    # a hole, and GRUB cannot read such files from btrfs ("premature end of file").
+    # See https://codeberg.org/Calamares/calamares/issues/2537
+    args = ['rsync', '-aHAXr', '--filter=-x trusted.overlay.*']
     args.extend(global_excludes())
     if entry.excludeFile:
         args.extend(["--exclude-from=" + entry.excludeFile])
